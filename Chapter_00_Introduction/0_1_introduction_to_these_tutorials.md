@@ -1,6 +1,6 @@
 # 0.1 — Introduction to these tutorials
 
-> ### 🧭 Study & Progress Tracker
+> ### 🧭 Study & Progress Tracker:
 > - **What you are studying:** 0.1 — Introduction to these tutorials
 > - **Chapter Progress:** `[█░░░░░░░░░░░░░░░░░░░]` **7.1%** (Lesson 1 of 14 in *Chapter 0: Introduction / Getting Started*)
 > - **Overall Course Progress:** `[░░░░░░░░░░░░░░░░░░░░]` **0.3%** (Lesson 1 of 350 | **349** lessons remaining)
