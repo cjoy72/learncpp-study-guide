@@ -1,0 +1,16 @@
+# Obsidian workspace state (frequently changing local UI state)
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache/
+
+# OS and Editor files
+.DS_Store
+Thumbs.db
+*.swp
+*~
+*.bak
+
+# Build artifacts / executables if any are compiled
+a.out
+*.o
+*.exe
