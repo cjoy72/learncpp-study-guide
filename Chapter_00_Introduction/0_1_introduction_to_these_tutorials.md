@@ -4,7 +4,7 @@
 > - **What you are studying:** 0.1 — Introduction to these tutorials
 > - **Chapter Progress:** `[█░░░░░░░░░░░░░░░░░░░]` **7.1%** (Lesson 1 of 14 in *Chapter 0: Introduction / Getting Started*)
 > - **Overall Course Progress:** `[░░░░░░░░░░░░░░░░░░░░]` **0.3%** (Lesson 1 of 350 | **349** lessons remaining)
-> - **Study Status:** [ ] Read & Understood &nbsp;|&nbsp; [ ] Code Verified &nbsp;|&nbsp; [ ] Exercises Completed
+> - **Study Status:** [ X ] Read & Understood &nbsp;|&nbsp; [ X ] Code Verified &nbsp;|&nbsp; [ X ] Exercises Completed
 >
 > ⬅️ **Previous:** *Course Start* &nbsp;|&nbsp; 📋 **Chapter:** [Chapter 0: Introduction / Getting Started](README.md) &nbsp;|&nbsp; ➡️ **Next:** [0.2 — Introduction to programs and programming languages](0_2_introduction_to_programs_and_programming_languages.md)
 
