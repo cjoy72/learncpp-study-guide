@@ -357,6 +357,8 @@ const course = {
   order: lessons.map((l) => l.id),
   plan: plan.days,
   baseline,
+  // Bump to wipe saved progress in every browser (and, through the sync merge, in the gist).
+  epoch: 2,
   exam: Object.keys(examAlerts),
 };
 fs.writeFileSync(path.join(OUT, 'assets', 'course.js'), `window.COURSE=${JSON.stringify(course)};\n`);

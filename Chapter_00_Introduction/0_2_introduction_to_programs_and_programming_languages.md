@@ -4,7 +4,7 @@
 > - **What you are studying:** 0.2 — Introduction to programs and programming languages
 > - **Chapter Progress:** `[███░░░░░░░░░░░░░░░░░]` **14.3%** (Lesson 2 of 14 in *Chapter 0: Introduction / Getting Started*)
 > - **Overall Course Progress:** `[░░░░░░░░░░░░░░░░░░░░]` **0.6%** (Lesson 2 of 350 | **348** lessons remaining)
-> - **Study Status:** [ X ] Read & Understood &nbsp;|&nbsp; [ X ] Code Verified &nbsp;|&nbsp; [ X ] Exercises Completed
+> - **Study Status:** [ ] Read & Understood &nbsp;|&nbsp; [ ] Code Verified &nbsp;|&nbsp; [ ] Exercises Completed
 >
 > ⬅️ **Previous:** [0.1 — Introduction to these tutorials](0_1_introduction_to_these_tutorials.md) &nbsp;|&nbsp; 📋 **Chapter:** [Chapter 0: Introduction / Getting Started](README.md) &nbsp;|&nbsp; ➡️ **Next:** [0.3 — Introduction to C/C++](0_3_introduction_to_c_cplusplus.md)
 

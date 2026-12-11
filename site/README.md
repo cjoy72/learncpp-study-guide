@@ -14,4 +14,4 @@ npm run serve   # builds into ../_site and serves it at http://localhost:8321
 - `data/quizzes.json`: a quiz game link per chapter directory.
 - `data/tiers.json`: how chapters are grouped on the home page.
 
-Progress is stored in the browser (`localStorage`). Use **Export progress** / **Import progress** on the home page to move it between devices. Lessons whose Markdown already says `[ X ] Read & Understood` start out as done.
+Progress is stored in the browser (`localStorage`). Use **Export progress** / **Import progress** on the home page to move it between devices. Lessons whose Markdown already says `[ X ] Read & Understood` start out as done. To wipe everyone's saved progress, bump `epoch` in `build.mjs`.

@@ -11,6 +11,10 @@
   function load() {
     var s;
     try { s = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { s = {}; }
+    if (C.epoch && s.epoch !== C.epoch) { // site-wide progress reset
+      var now = Date.now();
+      s = { lessons: {}, seeded: true, epoch: C.epoch, resetAt: now, planStart: isoDate(new Date()), planU: now };
+    }
     s.lessons = s.lessons || {};
     if (!s.seeded) {
       (C.baseline || []).forEach(function (id) {
@@ -242,7 +246,7 @@
   if (reset) reset.addEventListener('click', function () {
     if (reset.dataset.armed) {
       var now = Date.now();
-      state = { lessons: {}, seeded: true, planStart: isoDate(new Date()), planU: now, resetAt: now };
+      state = { lessons: {}, seeded: true, epoch: C.epoch, planStart: isoDate(new Date()), planU: now, resetAt: now };
       save(); render();
       reset.textContent = 'Reset all'; delete reset.dataset.armed;
     } else {
@@ -388,7 +392,7 @@
   // Each lesson record carries u = last change time; the newer record wins. "Reset all" sets resetAt,
   // which drops every record changed before it, on every device.
   function merge(a, b) {
-    var out = { lessons: {}, seeded: true };
+    var out = { lessons: {}, seeded: true, epoch: C.epoch };
     out.resetAt = Math.max(a.resetAt || 0, b.resetAt || 0) || undefined;
     var la = a.lessons || {}, lb = b.lessons || {};
     Object.keys(la).concat(Object.keys(lb)).sort().forEach(function (id) {
