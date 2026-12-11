@@ -1,0 +1,78 @@
+[
+ {
+  "name": "Tier 1 · Foundations & bit manipulation",
+  "color": "#22c55e",
+  "chapters": [
+   "Chapter_00_Introduction",
+   "Chapter_01_Cpp_Basics",
+   "Chapter_02_Functions_and_Files",
+   "Chapter_03_Debugging_Cpp_Programs",
+   "Chapter_04_Fundamental_Data_Types",
+   "Chapter_05_Constants_and_Strings",
+   "Chapter_06_Operators",
+   "Chapter_O_Bit_Manipulation"
+  ]
+ },
+ {
+  "name": "Tier 2 · Control flow, scope & functions",
+  "color": "#3b82f6",
+  "chapters": [
+   "Chapter_07_Scope_Duration_and_Linkage",
+   "Chapter_08_Control_Flow",
+   "Chapter_09_Error_Detection_and_Handling",
+   "Chapter_10_Type_Conversion_Type_Aliases_and_Type_Deduction",
+   "Chapter_11_Function_Overloading_and_Function_Templates",
+   "Chapter_F_Constexpr_Functions"
+  ]
+ },
+ {
+  "name": "Tier 3 · Compound types, references & structs",
+  "color": "#a855f7",
+  "chapters": [
+   "Chapter_12_Compound_Types_References_and_Pointers",
+   "Chapter_13_Compound_Types_Enums_and_Structs"
+  ]
+ },
+ {
+  "name": "Tier 4 · Object-oriented programming",
+  "color": "#f97316",
+  "chapters": [
+   "Chapter_14_Introduction_to_Classes",
+   "Chapter_15_More_on_Classes"
+  ]
+ },
+ {
+  "name": "Tier 5 · Containers, iterators & memory",
+  "color": "#ef4444",
+  "chapters": [
+   "Chapter_16_Dynamic_Arrays_std_vector",
+   "Chapter_17_Fixed_Size_Arrays_std_array_and_C_Style_Arrays",
+   "Chapter_18_Iterators_and_Algorithms",
+   "Chapter_19_Dynamic_Allocation",
+   "Chapter_20_Functions"
+  ]
+ },
+ {
+  "name": "Tier 6 · Advanced C++, polymorphism & streams",
+  "color": "#b45309",
+  "chapters": [
+   "Chapter_21_Operator_Overloading",
+   "Chapter_22_Move_Semantics_and_Smart_Pointers",
+   "Chapter_23_Object_Relationships",
+   "Chapter_24_Inheritance",
+   "Chapter_25_Virtual_Functions",
+   "Chapter_26_Templates_and_Classes",
+   "Chapter_27_Exceptions",
+   "Chapter_28_Input_and_Output"
+  ]
+ },
+ {
+  "name": "Tier 7 · Standards & wrap-up",
+  "color": "#eab308",
+  "chapters": [
+   "Appendix_A_Miscellaneous",
+   "Appendix_B_Cpp_Standards_Updates",
+   "Appendix_C_Conclusion"
+  ]
+ }
+]

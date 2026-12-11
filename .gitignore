@@ -14,3 +14,7 @@ Thumbs.db
 a.out
 *.o
 *.exe
+
+# Website build
+_site/
+site/node_modules/

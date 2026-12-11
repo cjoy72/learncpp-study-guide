@@ -2,6 +2,8 @@
 
 Welcome to your comprehensive, concise, and structured **LearnCPP Study Guide**!
 
+> 🌐 **Study on the website:** **[cjoy72.github.io/learncpp-study-guide](https://cjoy72.github.io/learncpp-study-guide/)**: every lesson with live progress tracking, search, and the 15-day plan. It rebuilds automatically on every push (source in [`site/`](./site)).
+
 This guide distills every single chapter, subchapter, summary, and quiz from [LearnCPP.com](https://www.learncpp.com/) into concise bullet points, clear compilable code examples, and practice exercises with expandable `<details>` explanations.
 
 ---
