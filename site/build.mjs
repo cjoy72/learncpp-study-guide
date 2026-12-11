@@ -157,7 +157,7 @@ function sidebar(rel, activeChapter, activeLesson) {
 <ul class="nav-lessons">${ls}</ul></li>`;
   }).join('\n');
   return `<nav class="sidebar" id="sidebar" aria-label="Chapters">
-<div class="side-progress"><div class="bar"><span data-overall-bar></span></div><div class="side-progress-text"><span data-overall-count>0</span> / ${lessons.length} lessons</div></div>
+<div class="side-progress"><div class="bar"><span data-overall-bar></span></div><div class="side-progress-text"><span data-overall-count>0</span> / ${lessons.length} lessons<span data-sync-badge></span></div></div>
 <ul class="nav">${items}</ul></nav>`;
 }
 
@@ -322,9 +322,13 @@ ${c.next ? `<a class="next" href="${rel}${c.next.dir}/index.html" data-key-next>
 <section class="today" data-today hidden></section>
 <h2 class="section-title">Chapters</h2>
 ${tierHtml || `<div class="ch-grid">${cards}</div>`}
+<section class="sync-card" id="sync">
+<h2 class="section-title">Sync across devices</h2>
+<div data-sync><p class="muted">Loading…</p></div>
+</section>
 <section class="data-tools">
-<h2 class="section-title">Your progress data</h2>
-<p class="muted">Progress is saved in this browser only. Export it to move it to another device (for example your phone or MacBook), then import it there.</p>
+<h2 class="section-title">Backup</h2>
+<p class="muted">Progress is saved in this browser. You can also export it to a file as a backup, and import it on another device. Importing merges with the progress already here.</p>
 <div class="tool-row"><button class="btn" type="button" data-export>Export progress</button><label class="btn"><input type="file" accept="application/json" data-import hidden>Import progress</label><button class="btn danger" type="button" data-reset>Reset all</button></div>
 </section>
 </section>`;
