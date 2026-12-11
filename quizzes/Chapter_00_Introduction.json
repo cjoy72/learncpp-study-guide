@@ -1,0 +1,243 @@
+{
+ "format": 1,
+ "chapter": "Chapter_00_Introduction",
+ "title": "Chapter 0: Introduction / Getting Started",
+ "boss": {
+  "name": "The Compiler Gremlin",
+  "taunt": "Your code won't even link!",
+  "color": "green",
+  "shape": 0
+ },
+ "questions": [
+  {
+   "id": "c00-01",
+   "type": "choice",
+   "lesson": "0.2",
+   "prompt": "What does a compiler do?",
+   "choices": [
+    "Translates your source code into machine code before the program runs",
+    "Runs your source code line by line without making an executable",
+    "Joins object files and libraries into one executable",
+    "Finds the logic errors in your program"
+   ],
+   "answer": 0,
+   "explain": "A compiler translates source code into machine code (object files) ahead of time. Running code line by line is what an interpreter does, and joining object files is the linker's job."
+  },
+  {
+   "id": "c00-02",
+   "type": "choice",
+   "lesson": "0.5",
+   "prompt": "Which tool combines object files and libraries into a single executable?",
+   "choices": [
+    "The linker",
+    "The preprocessor",
+    "The compiler",
+    "The debugger"
+   ],
+   "answer": 0,
+   "explain": "The compiler turns each .cpp file into an object file; the linker then combines all object files and any libraries into one executable, and resolves calls between files."
+  },
+  {
+   "id": "c00-03",
+   "type": "choice",
+   "lesson": "0.2",
+   "prompt": "Machine language is…",
+   "choices": [
+    "Binary instructions a CPU can execute directly",
+    "Readable English-like words such as add and mov",
+    "The same on every kind of CPU",
+    "Something the compiler reads as input"
+   ],
+   "answer": 0,
+   "explain": "Machine language is a sequence of binary digits (bits) that the CPU executes directly. Each CPU family has its own, which is why it isn't portable."
+  },
+  {
+   "id": "c00-04",
+   "type": "choice",
+   "lesson": "0.2",
+   "prompt": "What is the main advantage of a high-level language like C++ over assembly?",
+   "choices": [
+    "It is easier to read and write, and portable to other CPUs",
+    "It always runs faster than assembly",
+    "It needs no compiler",
+    "The CPU understands it directly"
+   ],
+   "answer": 0,
+   "explain": "High-level languages are much easier to read and write, and the same source can be compiled for different architectures. They must be translated (compiled or interpreted) first."
+  },
+  {
+   "id": "c00-05",
+   "type": "choice",
+   "lesson": "0.3",
+   "prompt": "Who created C++?",
+   "choices": [
+    "Bjarne Stroustrup, as an extension of C",
+    "Dennis Ritchie, as a replacement for C",
+    "Linus Torvalds, for the Linux kernel",
+    "James Gosling, at Sun Microsystems"
+   ],
+   "answer": 0,
+   "explain": "Bjarne Stroustrup started C++ at Bell Labs in 1979 as an extension of C (\"C with Classes\"). Dennis Ritchie created C itself."
+  },
+  {
+   "id": "c00-06",
+   "type": "choice",
+   "lesson": "0.4",
+   "prompt": "According to LearnCPP, what is the first step when writing a program?",
+   "choices": [
+    "Define the problem you want to solve",
+    "Write the code",
+    "Compile the code",
+    "Pick an IDE"
+   ],
+   "answer": 0,
+   "explain": "The steps are: define the problem, design a solution, write the code, compile, link, test, and debug. Knowing what you are solving comes first."
+  },
+  {
+   "id": "c00-07",
+   "type": "choice",
+   "lesson": "0.5",
+   "prompt": "On most compilers, what does compiling main.cpp produce?",
+   "choices": [
+    "An object file such as main.o or main.obj",
+    "The finished executable directly",
+    "A header file named main.h",
+    "An assembly listing that the CPU runs"
+   ],
+   "answer": 0,
+   "explain": "Each source file is compiled separately into an object file (main.o on GCC/Clang, main.obj on Visual Studio). The linker then makes the executable."
+  },
+  {
+   "id": "c00-08",
+   "type": "choice",
+   "lesson": "0.9",
+   "prompt": "Which build configuration should you use while you are writing and debugging code?",
+   "choices": [
+    "Debug",
+    "Release",
+    "Distribution",
+    "Optimized"
+   ],
+   "answer": 0,
+   "explain": "The debug configuration turns optimizations off and includes debugging information, which makes stepping through code easy. Use release when you ship the program."
+  },
+  {
+   "id": "c00-09",
+   "type": "choice",
+   "lesson": "0.9",
+   "prompt": "What is the release configuration optimized for?",
+   "choices": [
+    "Speed and size, with debug information left out",
+    "Easy step-by-step debugging",
+    "Showing more compiler warnings",
+    "Compiling faster"
+   ],
+   "answer": 0,
+   "explain": "Release builds turn optimizations on and drop debug information, so the program is smaller and faster but harder to debug."
+  },
+  {
+   "id": "c00-10",
+   "type": "choice",
+   "lesson": "0.10",
+   "prompt": "What does LearnCPP recommend you do with compiler extensions?",
+   "choices": [
+    "Disable them, so your code follows the C++ standard",
+    "Enable all of them for extra features",
+    "Enable them only in release builds",
+    "Ignore them, they never matter"
+   ],
+   "answer": 0,
+   "explain": "Compiler extensions let non-standard code compile on one compiler and then fail on others. Disabling them (for example -pedantic-errors on GCC/Clang) keeps your code standard and portable."
+  },
+  {
+   "id": "c00-11",
+   "type": "choice",
+   "lesson": "0.11",
+   "prompt": "Which GCC/Clang flags turn on many more warnings?",
+   "choices": [
+    "-Wall -Wextra",
+    "-O2 -g",
+    "-std=c++20",
+    "-o main"
+   ],
+   "answer": 0,
+   "explain": "-Wall and -Wextra enable most useful warnings. -O2 optimizes, -g adds debug info, -std picks the language standard, and -o names the output file."
+  },
+  {
+   "id": "c00-12",
+   "type": "choice",
+   "lesson": "0.11",
+   "prompt": "What does the -Werror flag do?",
+   "choices": [
+    "Treats warnings as errors, so compilation fails on any warning",
+    "Hides all warnings",
+    "Shows only errors",
+    "Writes errors to a log file"
+   ],
+   "answer": 0,
+   "explain": "With -Werror, any warning stops the build. LearnCPP recommends it so warnings never get ignored."
+  },
+  {
+   "id": "c00-13",
+   "type": "fill",
+   "lesson": "0.12",
+   "prompt": "Fill in the blank so g++ compiles with the C++20 standard.",
+   "code": "g++ -std=___ main.cpp -o main",
+   "answer": [
+    "c++20"
+   ],
+   "explain": "-std=c++20 selects C++20. Use -std=c++17 or -std=c++23 for other standards."
+  },
+  {
+   "id": "c00-14",
+   "type": "choice",
+   "lesson": "0.13",
+   "prompt": "Which predefined macro tells you which C++ standard your compiler is using?",
+   "choices": [
+    "__cplusplus",
+    "__STDCPP__",
+    "__VERSION__",
+    "CPP_STANDARD"
+   ],
+   "answer": 0,
+   "explain": "__cplusplus holds a value like 202002L for C++20. (MSVC only reports it correctly with the /Zc:__cplusplus option.)"
+  },
+  {
+   "id": "c00-15",
+   "type": "compile",
+   "lesson": "0.7",
+   "prompt": "Does this compile?",
+   "code": "#include <iostream>\n\nint main()\n{\n    std::cout << \"Hello, world!\"\n    return 0;\n}",
+   "answer": false,
+   "explain": "Line 5 is missing a semicolon after the output statement. The compiler usually reports the error on line 6, because that's where it notices the statement didn't end."
+  },
+  {
+   "id": "c00-16",
+   "type": "choice",
+   "lesson": "0.8",
+   "prompt": "On Windows, your program's console window opens and closes immediately when you run it. What is happening?",
+   "choices": [
+    "The program ran to the end and its window closed",
+    "The compiler crashed",
+    "The linker could not find main",
+    "Your antivirus deleted the program"
+   ],
+   "answer": 0,
+   "explain": "The program finished running, so the console closed with it. Run it from a terminal, use your IDE's \"run without debugging\", or pause before main returns."
+  },
+  {
+   "id": "c00-17",
+   "type": "choice",
+   "lesson": "0.4",
+   "prompt": "Which file extension do C++ source files usually use?",
+   "choices": [
+    ".cpp",
+    ".c",
+    ".h",
+    ".exe"
+   ],
+   "answer": 0,
+   "explain": "C++ source files normally end in .cpp. Header files end in .h (or .hpp); .c is for C source files."
+  }
+ ]
+}

@@ -1,0 +1,404 @@
+{
+ "format": 1,
+ "chapter": "Chapter_01_Cpp_Basics",
+ "title": "Chapter 1: C++ Basics",
+ "boss": {
+  "name": "The Uninitialized Ghoul",
+  "taunt": "I hold a garbage value… or do I?",
+  "color": "magenta",
+  "shape": 1
+ },
+ "questions": [
+  {
+   "id": "c01-01",
+   "type": "choice",
+   "lesson": "1.1",
+   "prompt": "Where does a C++ program start running?",
+   "choices": [
+    "At the first statement inside main()",
+    "At the first line of the file",
+    "At the first #include",
+    "At the last function in the file"
+   ],
+   "answer": 0,
+   "explain": "Every C++ program must have a function named main. Execution starts at its first statement and runs from top to bottom."
+  },
+  {
+   "id": "c01-02",
+   "type": "bug",
+   "lesson": "1.1",
+   "prompt": "Which line has the bug?",
+   "code": "#include <iostream>\n\nint main()\n{\n    std::cout << \"Hi!\\n\"\n    return 0;\n}",
+   "answer": 5,
+   "explain": "Line 5 is missing its semicolon. The compiler will probably point at line 6: when a reported line looks fine, check the line above it."
+  },
+  {
+   "id": "c01-03",
+   "type": "compile",
+   "lesson": "1.2",
+   "prompt": "Does this compile?",
+   "code": "int main()\n{\n    /* outer /* inner */ still a comment? */\n    return 0;\n}",
+   "answer": false,
+   "explain": "Multi-line comments can't be nested. The comment ends at the first */, so \"still a comment? */\" is treated as code and fails to compile."
+  },
+  {
+   "id": "c01-04",
+   "type": "choice",
+   "lesson": "1.2",
+   "prompt": "At the statement level, what should a good comment explain?",
+   "choices": [
+    "Why the code is doing something",
+    "What each operator does",
+    "The name of the variable",
+    "Nothing: comments are only for functions"
+   ],
+   "answer": 0,
+   "explain": "At the statement level, the code already shows what it does. A useful comment explains why."
+  },
+  {
+   "id": "c01-05",
+   "type": "choice",
+   "lesson": "1.3",
+   "prompt": "What is a variable?",
+   "choices": [
+    "An object that has a name",
+    "Any value written in the code",
+    "A function that stores data",
+    "A type such as int"
+   ],
+   "answer": 0,
+   "explain": "An object is a region of storage that holds a value. A variable is an object with a name (an identifier)."
+  },
+  {
+   "id": "c01-06",
+   "type": "choice",
+   "lesson": "1.3",
+   "prompt": "Which line correctly defines two int variables in one statement?",
+   "choices": [
+    "int a, b;",
+    "int a, int b;",
+    "int a b;",
+    "int (a, b);"
+   ],
+   "answer": 0,
+   "explain": "int a, b; works. Repeating the type (int a, int b;) is a compile error. Best practice is still to define each variable on its own line."
+  },
+  {
+   "id": "c01-07",
+   "type": "choice",
+   "lesson": "1.4",
+   "prompt": "Which of these is initialization rather than assignment?",
+   "choices": [
+    "int x { 5 };",
+    "x = 5;",
+    "x = x + 1;",
+    "x == 5;"
+   ],
+   "answer": 0,
+   "explain": "Initialization gives a variable its value at the point it's defined. x = 5; assigns a new value to an existing variable, and x == 5 is a comparison."
+  },
+  {
+   "id": "c01-08",
+   "type": "compile",
+   "lesson": "1.4",
+   "prompt": "Does this compile?",
+   "code": "int main()\n{\n    int width { 4.5 };\n    return 0;\n}",
+   "answer": false,
+   "explain": "Brace (list) initialization doesn't allow narrowing conversions, so putting 4.5 into an int is a compile error. That protection is why LearnCPP prefers braces."
+  },
+  {
+   "id": "c01-09",
+   "type": "choice",
+   "lesson": "1.4",
+   "prompt": "What does this print?",
+   "choices": [
+    "4",
+    "4.5",
+    "5",
+    "It doesn't compile"
+   ],
+   "answer": 0,
+   "explain": "Copy-initialization allows narrowing conversions, so 4.5 is silently converted to 4 (the fraction is dropped). Brace initialization would have caught it.",
+   "code": "#include <iostream>\n\nint main()\n{\n    int x = 4.5;\n    std::cout << x << '\\n';\n    return 0;\n}"
+  },
+  {
+   "id": "c01-10",
+   "type": "choice",
+   "lesson": "1.4",
+   "prompt": "What value does e have after int e {};?",
+   "choices": [
+    "0",
+    "A garbage value",
+    "1",
+    "It doesn't compile"
+   ],
+   "answer": 0,
+   "explain": "Empty braces value-initialize the variable, which zero-initializes an int."
+  },
+  {
+   "id": "c01-11",
+   "type": "choice",
+   "lesson": "1.4",
+   "prompt": "After int a, b = 5; what is the value of a?",
+   "choices": [
+    "Uninitialized (an unknown garbage value)",
+    "5",
+    "0",
+    "It doesn't compile"
+   ],
+   "answer": 0,
+   "explain": "The initializer only applies to b. a is left uninitialized: give each variable its own initializer, or better, define each on its own line."
+  },
+  {
+   "id": "c01-12",
+   "type": "choice",
+   "lesson": "1.5",
+   "prompt": "What does this print?",
+   "choices": [
+    "x is 7",
+    "x is 34",
+    "x is 3 + 4",
+    "It doesn't compile"
+   ],
+   "answer": 0,
+   "explain": "3 + 4 is evaluated first, giving 7, and << sends each piece to std::cout in order.",
+   "code": "std::cout << \"x is \" << 3 + 4 << '\\n';"
+  },
+  {
+   "id": "c01-13",
+   "type": "choice",
+   "lesson": "1.5",
+   "prompt": "What does std::endl do that '\\n' doesn't?",
+   "choices": [
+    "It also flushes the output buffer",
+    "It prints two newlines",
+    "It works with std::cin",
+    "It clears the screen"
+   ],
+   "answer": 0,
+   "explain": "std::endl prints a newline and flushes the buffer, which is slower. Prefer '\\n'."
+  },
+  {
+   "id": "c01-14",
+   "type": "fill",
+   "lesson": "1.5",
+   "prompt": "Fill in the operator that reads a value into x.",
+   "code": "std::cin ___ x;",
+   "answer": [
+    ">>"
+   ],
+   "explain": ">> is the extraction operator: it pulls input out of std::cin into x."
+  },
+  {
+   "id": "c01-15",
+   "type": "fill",
+   "lesson": "1.5",
+   "prompt": "Fill in the operator that prints the text.",
+   "code": "std::cout ___ \"Hello\";",
+   "answer": [
+    "<<"
+   ],
+   "explain": "<< is the insertion operator: it sends data into std::cout."
+  },
+  {
+   "id": "c01-16",
+   "type": "choice",
+   "lesson": "1.5",
+   "prompt": "The user types 123abc for this code. What happens?",
+   "choices": [
+    "x becomes 123, and abc stays in the input buffer",
+    "x becomes 0 and std::cin fails",
+    "x becomes 123abc",
+    "The program crashes"
+   ],
+   "answer": 0,
+   "explain": "Extraction stops at the first character that can't be part of an int. 123 goes into x, and \"abc\" waits in the buffer for the next extraction.",
+   "code": "int x {};\nstd::cin >> x;"
+  },
+  {
+   "id": "c01-17",
+   "type": "choice",
+   "lesson": "1.5",
+   "prompt": "The user types hello for this code. What happens?",
+   "choices": [
+    "x becomes 0 and std::cin goes into a failure state",
+    "x keeps a garbage value",
+    "x becomes the letter h",
+    "The program asks again automatically"
+   ],
+   "answer": 0,
+   "explain": "No valid characters can be extracted, so x is set to 0 and std::cin enters a failure state: later extractions fail until it is cleared.",
+   "code": "int x {};\nstd::cin >> x;"
+  },
+  {
+   "id": "c01-18",
+   "type": "choice",
+   "lesson": "1.6",
+   "prompt": "Using the value of an uninitialized variable causes…",
+   "choices": [
+    "Undefined behavior",
+    "A guaranteed value of 0",
+    "A compile error every time",
+    "Implementation-defined behavior"
+   ],
+   "answer": 0,
+   "explain": "Reading an uninitialized variable is undefined behavior: the program might print garbage, crash, or seem to work and then break later. Always initialize your variables."
+  },
+  {
+   "id": "c01-19",
+   "type": "bug",
+   "lesson": "1.6",
+   "prompt": "Which line has the bug?",
+   "code": "#include <iostream>\n\nint main()\n{\n    int x;\n    std::cout << x << '\\n';\n    return 0;\n}",
+   "answer": 5,
+   "explain": "Line 5 defines x without initializing it, so line 6 reads a garbage value (undefined behavior). The fix belongs on line 5: int x {}; or int x { 0 };."
+  },
+  {
+   "id": "c01-20",
+   "type": "choice",
+   "lesson": "1.7",
+   "prompt": "Which of these is a valid identifier that also follows the naming conventions?",
+   "choices": [
+    "numApples",
+    "3apples",
+    "num-apples",
+    "int"
+   ],
+   "answer": 0,
+   "explain": "Identifiers can contain only letters, digits and underscores, can't start with a digit, and can't be keywords. numApples is valid and in camelCase."
+  },
+  {
+   "id": "c01-21",
+   "type": "choice",
+   "lesson": "1.7",
+   "prompt": "Are value and Value the same identifier?",
+   "choices": [
+    "No, identifiers are case-sensitive",
+    "Yes, C++ ignores case",
+    "Only for variables, not functions",
+    "Only in Visual Studio"
+   ],
+   "answer": 0,
+   "explain": "C++ is case-sensitive, so value, Value and VALUE are three different identifiers."
+  },
+  {
+   "id": "c01-22",
+   "type": "compile",
+   "lesson": "1.8",
+   "prompt": "Does this compile?",
+   "code": "int main()\n{\n    intx { 5 };\n    return 0;\n}",
+   "answer": false,
+   "explain": "Whitespace is needed to separate a keyword from an identifier. Without the space, intx is one unknown identifier, so this doesn't compile."
+  },
+  {
+   "id": "c01-23",
+   "type": "choice",
+   "lesson": "1.8",
+   "prompt": "What does this print?",
+   "choices": [
+    "Hello world!",
+    "Hello  world!",
+    "Hello \"world!\"",
+    "It doesn't compile"
+   ],
+   "answer": 0,
+   "explain": "String literals separated only by whitespace are joined into one literal by the compiler.",
+   "code": "std::cout << \"Hello \" \"world!\";"
+  },
+  {
+   "id": "c01-24",
+   "type": "choice",
+   "lesson": "1.9",
+   "prompt": "How many operands does unary minus (as in -5) take?",
+   "choices": [
+    "1",
+    "2",
+    "3",
+    "0"
+   ],
+   "answer": 0,
+   "explain": "Unary operators take one operand. The same - symbol is binary (two operands) in 4 - 3."
+  },
+  {
+   "id": "c01-25",
+   "type": "choice",
+   "lesson": "1.9",
+   "prompt": "What does this print?",
+   "choices": [
+    "14",
+    "20",
+    "24",
+    "2 + 3 * 4"
+   ],
+   "answer": 0,
+   "explain": "Multiplication has higher precedence than addition: 3 * 4 is 12, then 2 + 12 is 14.",
+   "code": "std::cout << 2 + 3 * 4;"
+  },
+  {
+   "id": "c01-26",
+   "type": "choice",
+   "lesson": "1.9",
+   "prompt": "The expression x = 5 is mainly used for…",
+   "choices": [
+    "Its side effect: changing x",
+    "Its return value",
+    "Comparing x with 5",
+    "Printing 5"
+   ],
+   "answer": 0,
+   "explain": "Assignment is used for its side effect of changing x. It also returns x, which is what makes x = y = 5 work."
+  },
+  {
+   "id": "c01-27",
+   "type": "choice",
+   "lesson": "1.10",
+   "prompt": "Why do compilers warn about the statement 2 * 3; ?",
+   "choices": [
+    "The result is calculated and thrown away with no side effect",
+    "2 * 3 is not a valid expression",
+    "Statements can't contain numbers",
+    "The semicolon is in the wrong place"
+   ],
+   "answer": 0,
+   "explain": "An expression statement throws away its value, so it is only useful for side effects. 2 * 3; has none, so it does nothing."
+  },
+  {
+   "id": "c01-28",
+   "type": "choice",
+   "lesson": "1.10",
+   "prompt": "Which of these is an expression rather than a statement?",
+   "choices": [
+    "2 + 3",
+    "int x { 5 };",
+    "return 0;",
+    "x = 5;"
+   ],
+   "answer": 0,
+   "explain": "2 + 3 calculates a value and has no semicolon. The other three end with ; and are statements (x = 5; is an expression statement)."
+  },
+  {
+   "id": "c01-29",
+   "type": "compile",
+   "lesson": "1.11",
+   "prompt": "Does this compile?",
+   "code": "#include <iostream>\n\nint main()\n{\n    std::cout << \"Enter an integer: \";\n    int num{};\n    std::cin >> num;\n    std::cout << \"Double that is: \" << num * 2 << '\\n';\n    return 0;\n}",
+   "answer": true,
+   "explain": "It compiles and works: num is value-initialized, filled by std::cin, and num * 2 is printed. This is the program built in lesson 1.11."
+  },
+  {
+   "id": "c01-30",
+   "type": "choice",
+   "lesson": "1.x",
+   "prompt": "What does this print?",
+   "choices": [
+    "3, then 4 on the next line",
+    "5, then 4 on the next line",
+    "3, then 1 on the next line",
+    "4, then 4 on the next line"
+   ],
+   "answer": 0,
+   "explain": "x starts at 5, becomes 3 after x = x - 2, and 3 is printed. Then x = x + 1 makes it 4, which is printed on the next line.",
+   "code": "int x { 5 };\nx = x - 2;\nstd::cout << x << '\\n';\nx = x + 1;\nstd::cout << x << '\\n';"
+  }
+ ]
+}

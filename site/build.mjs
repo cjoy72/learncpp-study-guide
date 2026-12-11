@@ -283,7 +283,7 @@ ${chapterAlerts.length ? `<ul>${chapterAlerts.map((l) => `<li><a href="${rel}${l
 </section>
 <section class="extra-card">
 <h2>🎮 Chapter quiz</h2>
-${quiz ? `<p><a class="btn" href="${esc(quiz.url)}">${esc(quiz.title || 'Play the chapter quiz')}</a></p>` : '<p class="muted">Coming soon: a quiz game to test this chapter after you finish it.</p>'}
+${quiz ? `<p><a class="btn" href="${esc(quiz.url)}">${esc(quiz.title || 'Play the chapter quiz')}</a></p>` : fs.existsSync(path.join(ROOT, 'quizzes', `${c.dir}.json`)) ? `<p>⚔️ <strong>Boss battle ready.</strong> Open <strong>C++ Boss Battle</strong> on your PC (Super + Space) to fight this chapter's boss with ${readJSON(path.join(ROOT, 'quizzes', `${c.dir}.json`), { questions: [] }).questions.length} questions.</p>` : '<p class="muted">Coming soon: a boss battle for this chapter in the C++ Boss Battle app.</p>'}
 </section>
 </div>
 <nav class="pager" aria-label="Chapter navigation">
